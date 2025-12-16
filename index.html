@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Comercios Adheridos - Canasta Navideña 2025</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Leaflet -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --celeste: #09afe2;
+        --azul: #083596;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(90deg, var(--celeste), var(--azul));
+        color: #fff;
+      }
+
+      header {
+        background: linear-gradient(90deg, var(--celeste), var(--azul));
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        min-height: 105px;
+      }
+
+      .header-img {
+        max-width: 820px;
+        width: 100%;
+      }
+
+      .header-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      #map {
+        width: 100%;
+        height: calc(100vh - 90px);
+      }
+
+      .popup-content {
+        max-width: 220px;
+      }
+
+      .popup-content img {
+        width: 100%;
+        border-radius: 8px;
+        margin: 6px 0;
+      }
+
+      .popup-content h3 {
+        font-size: 14px;
+        color: #0b91df;
+        margin-bottom: 4px;
+      }
+
+      .popup-content p {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .btn-maps {
+        display: block;
+        margin-top: 6px;
+        padding: 6px;
+        background-color: rgb(218, 218, 218);
+        text-align: center;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 10px;
+          padding: 15px 10px;
+        }
+
+        .header-img {
+          max-width: 90%;
+        }
+      }
+
+      @media (max-width: 600px) {
+
+        #map {
+          height: calc(100vh - 80px);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="header-img">
+        <img src="Assets/titulo.png" alt="Título" />
+      </div>
+
+      <div class="header-img">
+        <img src="Assets/footer.png" alt="Logo" />
+      </div>
+    </header>
+
+    <div id="map"></div>
+
+    <!-- <div
+      style="
+        background: #0444a3;
+        height: 75px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <img
+        src="Assets/footer.webp"
+        alt="Footer"
+        style="width: 30%; display: block"
+      />
+    </div> -->
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+      // Inicializar mapa (Formosa Capital)
+      const map = L.map("map").setView([-26.1849, -58.1731], 14);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap",
+      }).addTo(map);
+
+      // Icono personalizado
+      const iconoNavideno = L.icon({
+        iconUrl: "./Assets/pin.png",
+        iconSize: [80, 80],
+        iconAnchor: [20, 40],
+        popupAnchor: [0, -38],
+      });
+
+      // Comercios
+      const comercios = [
+        {
+          /* 0 */ nombre: "APA Supermercados",
+          lat: -26.145712347415607,
+          lon: -58.15689823393503,
+          foto: "./Assets/fotocomercios/apa1.jpg",
+        },
+        {
+          /* 1 */ nombre: "APA Supermercados",
+          lat: -26.17188264499415,
+          lon: -58.19266852367166,
+          foto: "./Assets/fotocomercios/apa2.jpg",
+        },
+        {
+          /* 2 */ nombre: "APA Supermercados",
+          lat: -26.1866815070987,
+          lon: -58.20718705022977,
+          foto: "./Assets/fotocomercios/apa3.jpg",
+        },
+        {
+          /* 3 */ nombre: "APA Supermercados",
+          lat: -26.17762717904141,
+          lon: -58.19327651074924,
+          foto: "./Assets/fotocomercios/apa8.png",
+        },
+        {
+          /*  4*/ nombre: "APA Supermercados",
+          lat: -26.175569328809352,
+          lon: -58.17356134079135,
+          foto: "./Assets/fotocomercios/apa4.jpg",
+        },
+        {
+          /*  5*/ nombre: "APA Supermercados",
+          lat: -26.180458896962186,
+          lon: -58.16760672381782,
+          foto: "./Assets/fotocomercios/Apa6.jpg",
+        },
+
+        {
+          /* 6 */ nombre: "APA Express",
+          lat: -26.182857879656822,
+          lon: -58.175551189116725,
+          foto: "./Assets/fotocomercios/apa7.png",
+        },
+        {
+          /* 7 */ nombre: "APA Supermercados",
+          lat: -26.187254193656553,
+          lon: -58.18182221234802,
+          foto: "./Assets/fotocomercios/apa10.png",
+        },
+        {
+          /* 8 */ nombre: "APA Supermercados",
+          lat: -26.193634995035023,
+          lon: -58.186187750437576,
+          foto: "./Assets/fotocomercios/apa9.jpg",
+        },
+        {
+          /*  9*/ nombre: "APA Supermercados",
+          lat: -26.189846745368868,
+          lon: -58.16745709209846,
+          foto: "./Assets/fotocomercios/apa5.jpg",
+        },
+        {
+          /*10  */ nombre: "Supermercado Cáceres 7",
+          lat: -26.138928548163737,
+          lon: -58.15433247662581,
+          foto: "./Assets/fotocomercios/Caceres7.png",
+        },
+        {
+          /*  11*/ nombre: "Supermercado Cáceres 8",
+          lat: -26.150778827037342,
+          lon: -58.159719732831164,
+          foto: "./Assets/fotocomercios/caceres8.jpg",
+        },
+        {
+          /*  12*/ nombre: "Hipermercado Cáceres",
+          lat: -26.168842914216476,
+          lon: -58.17974170770501,
+          foto: "./Assets/fotocomercios/hiper.jpg",
+        },
+        {
+          /*  13*/ nombre: "Supermercado Cáceres 9",
+          lat: -26.188484742300457,
+          lon: -58.212413303384636,
+          foto: "./Assets/fotocomercios/caceres9.jpg",
+        },
+        {
+          /*  14*/ nombre: "Supermercados Cáceres",
+          lat: -26.192051048145306,
+          lon: -58.19460815546596,
+          foto: "./Assets/fotocomercios/pajarito.jpg",
+        },
+        {
+          /* 15 */ nombre: "Supermercados Cáceres 3",
+          lat: -26.18906866649482,
+          lon: -58.185410608185,
+          foto: "./Assets/fotocomercios/caceres3.jpg",
+        },
+        {
+          /*  16*/ nombre: "Supermercado Cáceres II",
+          lat: -26.185705946699798,
+          lon: -58.1726686433198,
+          foto: "./Assets/fotocomercios/caceres2.jpg",
+        },
+        {
+          /* 17 */ nombre: "Maximercado Cáceres",
+          lat: -26.182934203905067,
+          lon: -58.171748245914046,
+          foto: "./Assets/fotocomercios/maxicaceres.jpg",
+        },
+        {
+          /*  18*/ nombre: "Supermercado Cáceres I",
+          lat: -26.183843997804725,
+          lon: -58.1643754782244,
+          foto: "./Assets/fotocomercios/caceres1.jpg",
+        },
+        {
+          /*  19*/ nombre: "Autoservicio FRETES",
+          lat: -26.137174032793553,
+          lon: -58.18305115363991,
+          foto: "./Assets/fotocomercios/fretes.jpeg",
+        },
+        {
+          /*  20*/ nombre: "Fiambreria Boggiano",
+          lat: -26.182032089749153,
+          lon: -58.19427798369731,
+          foto: "./Assets/fotocomercios/boggiano.jpg",
+        },
+        {
+          nombre: "Fiambreria Boggiano",
+          lat: -26.191896319279692,
+          lon: -58.180468435179776,
+          foto: "./Assets/fotocomercios/boggiano2.jpg",
+        },
+        {
+          nombre: "Carrefour",
+          lat: -26.190178751041227,
+          lon: -58.18744083870399,
+          foto: "./Assets/fotocomercios/Carrefour.jpg",
+        },
+        {
+          nombre: "Carrefour Market",
+          lat: -26.181463119900304,
+          lon: -58.1665800940339,
+          foto: "./Assets/fotocomercios/CarrefourMarket.jpg",
+        },
+        {
+          nombre: "Comercial 12 De Octubre",
+          lat: -26.188736118057204,
+          lon: -58.226855297978425,
+          foto: "./Assets/fotocomercios/comercial12octubre.jpg",
+        },
+        {
+          nombre: "Distribuidora del Valle SRL",
+          lat: -26.176582289957988,
+          lon: -58.17613491659102,
+          foto: "./Assets/fotocomercios/DistribuidoradelvalleSRL.jpg",
+        },
+        {
+          nombre: "Distribuidora Avellaneda SRL",
+          lat: -26.20350826690355,
+          lon: -58.20771779285606,
+          foto: "./Assets/fotocomercios/avellaneda.jpg",
+        },
+        {
+          nombre: "El ALMACEN",
+          lat: -26.187972308870783,
+          lon: -58.218117972000016,
+          foto: "./Assets/fotocomercios/elalmacen.jpg",
+        },
+        {
+          nombre: "Autoservicio El Galpón",
+          lat: -26.16041901579508,
+          lon: -58.18334287116011,
+          foto: "./Assets/fotocomercios/Galpon.jpg",
+        },
+        {
+          /* 29 */ nombre: "Friar",
+          lat: -26.13983147509969,
+          lon: -58.155478352907316,
+          foto: "./Assets/fotocomercios/friar1.jpg",
+        },
+        {
+          /* 30 */ nombre: "Friar",
+          lat: -26.170643898435834,
+          lon: -58.19027375744665,
+          foto: "./Assets/fotocomercios/friar4.jpg",
+        },
+        {
+          /* 31 */ nombre: "Friar",
+          lat: -26.181872596807597,
+          lon: -58.19534822442116,
+          foto: "./Assets/fotocomercios/friar6.jpg",
+        },
+        {
+          /* 32 */ nombre: "Friar",
+          lat: -26.193302259394592,
+          lon: -58.19852545838669,
+          foto: "./Assets/fotocomercios/friar2.jpg",
+        },
+        {
+          /* 33 */ nombre: "Friar",
+          lat: -26.192115832121576,
+          lon: -58.18071222383643,
+          foto: "./Assets/fotocomercios/friar7.jpg",
+        },
+        {
+          /* 34 */ nombre: "Friar",
+          lat: -26.178618332486288,
+          lon: -58.1703396727726,
+          foto: "./Assets/fotocomercios/friar5.jpg",
+        },
+        {
+          /* 35 */ nombre: "Friar",
+          lat: -26.19243187396493,
+          lon: -58.22665203254329,
+          foto: "./Assets/fotocomercios/friar3.jpg",
+        },
+        {
+          nombre: "Supermercado Independencia",
+          lat: -26.17276782719214,
+          lon: -58.1790855753318,
+          foto: "./Assets/fotocomercios/SupermercadoIndependencia.jpg",
+        },
+        {
+          nombre: "Supermercado Independencia 2",
+          lat: -26.189947436840097,
+          lon: -58.218588794287406,
+          foto: "./Assets/fotocomercios/SupermercadoIndependencia2.jpg",
+        },
+        {
+          nombre: "IRALA Supermercado",
+          lat: -26.39898407581939,
+          lon: -58.3550204876774,
+          foto: "./Assets/fotocomercios/irala.jpg",
+        },
+        {
+          nombre: "Autoservicio La Esperanza",
+          lat: -26.148064277384282,
+          lon: -58.14929139251362,
+          foto: "./Assets/fotocomercios/LaEsperanza.jpg",
+        },
+        {
+          nombre: "Autoservicio La Veronica",
+          lat: -26.170995017067792,
+          lon: -58.190555491472665,
+          foto: "./Assets/fotocomercios/LaVeronica.jpg",
+        },
+        {
+          nombre: "Market Express",
+          lat: -26.189563492210723,
+          lon: -58.18665962260142,
+          foto: "./Assets/fotocomercios/marketExpres1.jpg",
+        },
+        {
+          nombre: "Market Express",
+          lat: -26.19795953759462,
+          lon: -58.243372724367624,
+          foto: "./Assets/fotocomercios/marketExpres2.jpg",
+        },
+        {
+          nombre: "Six Market 2",
+          lat: -26.164830602177968,
+          lon: -58.19304682898563,
+          foto: "./Assets/fotocomercios/SixMarket2.jpg",
+        },
+        {
+          nombre: "El Buen Almacén Autoservicio",
+          lat: -26.19007618399138,
+          lon: -58.16452508154795,
+          foto: "./Assets/fotocomercios/ElBuenAlmacénAutoservicio.jpg",
+        },
+        {
+          nombre: "Los Legui - M Barete",
+          lat: -26.162403640562925,
+          lon: -58.18376916908835,
+          foto: "./Assets/fotocomercios/MBarete.jpg",
+        },
+        {
+          nombre: "Box ll",
+          lat: -26.176474516653094,
+          lon: -58.17726967011132,
+          foto: "./Assets/fotocomercios/box2.jpg",
+        },
+        {
+          nombre: "Box lll",
+          lat: -26.174399756419607,
+          lon: -58.17126916590092,
+          foto: "./Assets/fotocomercios/box3.jpg",
+        },
+        {
+          nombre: "Box l",
+          lat: -26.182400067634358,
+          lon: -58.176248358899244,
+          foto: "./Assets/fotocomercios/box1.jpg",
+        },
+        {
+          nombre: "Carnes y Más",
+          lat: -26.17691858373098,
+          lon: -58.19204020597523,
+          foto: "./Assets/fotocomercios/CarnesyMas.jpg",
+        },
+        {
+          nombre: "Carnicería Divino Niño S.R.L",
+          lat: -26.134722439872135,
+          lon: -58.15514201368889,
+          foto: "./Assets/fotocomercios/CarniceriaDivinoNino.jpg",
+        },
+      ];
+
+      comercios.forEach((c) => {
+        const popup = `
+        <div class="popup-content">
+          <h3>${c.nombre}</h3>
+          <img src="${c.foto}" alt="Foto del local">
+          <a 
+            class="btn-maps"
+            target="_blank"
+            href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}">
+            Cómo llegar
+          </a>
+        </div>
+      `;
+
+        L.marker([c.lat, c.lon], { icon: iconoNavideno })
+          .addTo(map)
+          .bindPopup(popup);
+      });
+    </script>
+  </body>
+</html>
